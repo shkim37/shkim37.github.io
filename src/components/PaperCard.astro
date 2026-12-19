@@ -4,6 +4,9 @@ interface Props {
   venueUrl?: string;
   workshop?: string;
   workshopUrl?: string;
+  /** Another venue for the same paper (e.g. a workshop), shown on its own line below the main venue. */
+  secondaryVenue?: string;
+  secondaryVenueUrl?: string;
   title: string;
   paperUrl?: string;
   authors: string;
@@ -33,6 +36,8 @@ const {
   venueUrl,
   workshop,
   workshopUrl,
+  secondaryVenue,
+  secondaryVenueUrl,
   title,
   paperUrl,
   authors,
@@ -72,6 +77,7 @@ function hasLink(url?: string) {
 
 const showVenueLink = hasLink(venueUrl);
 const showWorkshopLink = hasLink(workshopUrl);
+const showSecondaryVenueLink = hasLink(secondaryVenueUrl);
 const showProject = hasLink(projectUrl);
 const showPaper = hasLink(paperUrl);
 const showCode = hasLink(codeUrl);
@@ -128,6 +134,13 @@ const showThumbnail = showVideo || showImage;
         {workshop && (showWorkshopLink
           ? <a href={workshopUrl} target="_blank" rel="noopener" class="workshop-tag">{workshop}</a>
           : <span class="workshop-tag">{workshop}</span>
+        )}
+        {secondaryVenue && (
+          <span class="paper-venue-secondary">
+            {showSecondaryVenueLink
+              ? <a href={secondaryVenueUrl} target="_blank" rel="noopener" class="workshop-tag">{secondaryVenue}</a>
+              : <span class="workshop-tag">{secondaryVenue}</span>}
+          </span>
         )}
       </p>
     )}
@@ -320,6 +333,11 @@ const showThumbnail = showVideo || showImage;
     font-weight: 700;
     color: var(--status-alert);
     text-decoration: none;
+  }
+
+  .paper-venue-secondary {
+    display: block;
+    margin-top: 0.2rem;
   }
 
   a.paper-venue-label:hover {
